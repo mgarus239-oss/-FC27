@@ -1,0 +1,779 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FUTCOINS — FIFA 27 Coins</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top, #173d25 0%, #07110b 45%, #030604 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #54ff8b;
+        }
+
+        .telegram-top {
+            text-decoration: none;
+            color: white;
+            background: #1597ff;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .telegram-top:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 470px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(84,255,139,0.12);
+            border: 1px solid rgba(84,255,139,0.35);
+            color: #54ff8b;
+            padding: 9px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            line-height: 0.98;
+            margin-bottom: 22px;
+            font-weight: 900;
+        }
+
+        h1 span {
+            color: #54ff8b;
+        }
+
+        .hero p {
+            color: #b9c3bc;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 28px;
+            background: #54ff8b;
+            color: #041008;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 17px;
+            transition: 0.25s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(84,255,139,0.2);
+        }
+
+        /* PRICES */
+
+        .prices {
+            padding: 70px 7%;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #9da89f;
+        }
+
+        .cards {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            position: relative;
+            background: linear-gradient(145deg, #121b15, #080d0a);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 20px;
+            padding: 32px 25px;
+            text-align: center;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(84,255,139,0.5);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        }
+
+        .popular {
+            border-color: #54ff8b;
+            box-shadow: 0 0 35px rgba(84,255,139,0.08);
+        }
+
+        .popular-label {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #54ff8b;
+            color: #061009;
+            padding: 7px 18px;
+            border-radius: 0 0 10px 10px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .coin-icon {
+            font-size: 48px;
+            margin: 25px 0 10px;
+        }
+
+        .card h3 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 38px;
+            font-weight: 900;
+            color: #54ff8b;
+            margin-bottom: 20px;
+        }
+
+        .card ul {
+            list-style: none;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .card li {
+            color: #b8c1ba;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card li::before {
+            content: "✓";
+            color: #54ff8b;
+            font-weight: bold;
+            margin-right: 9px;
+        }
+
+        .button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 11px;
+            background: #54ff8b;
+            color: #041008;
+            font-size: 16px;
+            font-weight: 900;
+            transition: 0.25s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        /* ADVANTAGES */
+
+        .advantages {
+            padding: 80px 7%;
+        }
+
+        .advantages-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .advantage {
+            padding: 30px;
+            border-radius: 17px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .advantage-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .advantage h3 {
+            margin-bottom: 10px;
+        }
+
+        .advantage p {
+            color: #9da89f;
+            line-height: 1.5;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(7px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 470px;
+            background: #0d1510;
+            border: 1px solid rgba(84,255,139,0.25);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+            animation: modalOpen 0.2s ease;
+        }
+
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 18px;
+            top: 15px;
+            background: none;
+            border: none;
+            color: #89938d;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: white;
+        }
+
+        .modal-box h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            color: #89938d;
+            margin-bottom: 25px;
+        }
+
+        .order-info {
+            padding: 18px;
+            background: rgba(84,255,139,0.07);
+            border: 1px solid rgba(84,255,139,0.15);
+            border-radius: 13px;
+            margin-bottom: 20px;
+        }
+
+        .order-info div {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+        }
+
+        .order-info strong {
+            color: #54ff8b;
+        }
+
+        .input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #070c09;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .input:focus {
+            border-color: #54ff8b;
+        }
+
+        .telegram-button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 11px;
+            background: #1597ff;
+            color: white;
+            font-size: 16px;
+            font-weight: 900;
+            transition: 0.25s;
+        }
+
+        .telegram-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #69736c;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        footer span {
+            color: #54ff8b;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .advantages-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .telegram-top {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 65px 18px;
+            }
+
+            .prices,
+            .advantages {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+
+            .modal-box {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FUT<span>COINS</span></div>
+
+    <a
+        class="telegram-top"
+        href="https://t.me/XOMKA4356"
+        target="_blank">
+        Telegram
+    </a>
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ⚡ FIFA 27 COINS
+        </div>
+
+        <h1>
+            FIFA 27<br>
+            <span>COINS</span>
+        </h1>
+
+        <p>
+            Швидка покупка FIFA 27 Coins.
+            Обери потрібну кількість монет та оформи замовлення через Telegram.
+        </p>
+
+        <a href="#prices" class="hero-button">
+            Дивитися ціни
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="prices" id="prices">
+
+    <div class="section-title">
+        <h2>Ціни на монети</h2>
+        <p>Обери потрібний пакет FIFA 27 Coins</p>
+    </div>
+
+
+    <div class="cards">
+
+        <!-- 100K -->
+
+        <div class="card">
+
+            <div class="coin-icon">🪙</div>
+
+            <h3>100K Coins</h3>
+
+            <div class="price">
+                399₴
+            </div>
+
+            <ul>
+                <li>100 000 FIFA 27 Coins</li>
+                <li>Швидке оформлення</li>
+                <li>Підтримка Telegram</li>
+            </ul>
+
+            <button
+                class="button"
+                onclick="openOrder('100K', 399)">
+                Купить
+            </button>
+
+        </div>
+
+
+        <!-- 500K -->
+
+        <div class="card popular">
+
+            <div class="popular-label">
+                ПОПУЛЯРНИЙ
+            </div>
+
+            <div class="coin-icon">🪙</div>
+
+            <h3>500K Coins</h3>
+
+            <div class="price">
+                1099₴
+            </div>
+
+            <ul>
+                <li>500 000 FIFA 27 Coins</li>
+                <li>Швидке оформлення</li>
+                <li>Підтримка Telegram</li>
+            </ul>
+
+            <button
+                class="button"
+                onclick="openOrder('500K', 1099)">
+                Купить
+            </button>
+
+        </div>
+
+
+        <!-- 1M -->
+
+        <div class="card">
+
+            <div class="coin-icon">🪙</div>
+
+            <h3>1M Coins</h3>
+
+            <div class="price">
+                2099₴
+            </div>
+
+            <ul>
+                <li>1 000 000 FIFA 27 Coins</li>
+                <li>Швидке оформлення</li>
+                <li>Підтримка Telegram</li>
+            </ul>
+
+            <button
+                class="button"
+                onclick="openOrder('1M', 2099)">
+                Купить
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="advantages">
+
+    <div class="section-title">
+        <h2>Чому ми?</h2>
+        <p>Простий та швидкий спосіб оформити замовлення</p>
+    </div>
+
+    <div class="advantages-grid">
+
+        <div class="advantage">
+            <div class="advantage-icon">⚡</div>
+            <h3>Швидко</h3>
+            <p>
+                Оформлення замовлення займає лише кілька хвилин.
+            </p>
+        </div>
+
+        <div class="advantage">
+            <div class="advantage-icon">💬</div>
+            <h3>Telegram</h3>
+            <p>
+                Зв'язок із продавцем безпосередньо через Telegram.
+            </p>
+        </div>
+
+        <div class="advantage">
+            <div class="advantage-icon">🔒</div>
+            <h3>Зручно</h3>
+            <p>
+                Обираєш пакет, залишаєш контакт та переходиш до оформлення.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ORDER MODAL -->
+
+<div
+    id="orderModal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeOrder()">
+            ×
+        </button>
+
+        <h2>Оформлення замовлення</h2>
+
+        <p class="modal-subtitle">
+            Перевір пакет та введи свій контакт.
+        </p>
+
+
+        <div class="order-info">
+
+            <div>
+                <span>Пакет:</span>
+                <strong id="orderPackage">—</strong>
+            </div>
+
+            <div>
+                <span>Ціна:</span>
+                <strong id="orderPrice">—</strong>
+            </div>
+
+        </div>
+
+
+        <input
+            id="playerName"
+            class="input"
+            type="text"
+            placeholder="Твій нік / EA ID">
+
+
+        <input
+            id="contact"
+            class="input"
+            type="text"
+            placeholder="Твій Telegram @username">
+
+
+        <button
+            class="telegram-button"
+            onclick="sendOrder()">
+            ✈️ Замовити в Telegram
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer>
+    FUT<span>COINS</span> © 2026
+</footer>
+
+
+<script>
+
+    let selectedPackage = "";
+    let selectedPrice = 0;
+
+
+    function openOrder(packageName, price) {
+
+        selectedPackage = packageName;
+        selectedPrice = price;
+
+        document.getElementById("orderPackage").textContent =
+            packageName + " FIFA 27 Coins";
+
+        document.getElementById("orderPrice").textContent =
+            price + "₴";
+
+        document.getElementById("orderModal").style.display =
+            "flex";
+    }
+
+
+    function closeOrder() {
+
+        document.getElementById("orderModal").style.display =
+            "none";
+    }
+
+
+    function sendOrder() {
+
+        let playerName =
+            document.getElementById("playerName").value.trim();
+
+        let contact =
+            document.getElementById("contact").value.trim();
+
+
+        if (playerName === "" || contact === "") {
+
+            alert("Будь ласка, заповни всі поля.");
+
+            return;
+        }
+
+
+        let message =
+            "Привіт! Хочу замовити FIFA 27 Coins.%0A%0A" +
+            "Пакет: " + selectedPackage + "%0A" +
+            "Ціна: " + selectedPrice + "₴%0A" +
+            "EA ID / Нік: " + encodeURIComponent(playerName) + "%0A" +
+            "Мій Telegram: " + encodeURIComponent(contact);
+
+
+        window.open(
+            "https://t.me/XOMKA4356?text=" + message,
+            "_blank"
+        );
+    }
+
+
+    window.onclick = function(event) {
+
+        let modal =
+            document.getElementById("orderModal");
+
+        if (event.target === modal) {
+
+            closeOrder();
+
+        }
+
+    };
+
+
+</script>
+
+</body>
+</html>
+```
